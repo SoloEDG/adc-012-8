@@ -43,3 +43,7 @@ class Channels:
 
     def pending_bytes(self, channel: int) -> bytes:
         return bytes(self._parts.get(channel, b""))
+
+    def pending_bytes_total(self) -> int:
+        """Total reassembled-but-not-ENDed payload bytes across channels."""
+        return sum(len(part) for part in self._parts.values())

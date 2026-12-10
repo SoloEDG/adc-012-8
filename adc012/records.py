@@ -1,4 +1,9 @@
-"""Completed-message record consumer; no partial-record publication."""
+"""Completed-message record consumer; no partial-record publication.
+
+To publish records as soon as each JSON value closes -- before the enclosing
+message's END frame, with per-channel cancel/reopen boundaries -- use
+:mod:`adc012.streaming` (``StreamingRecordHub`` and ``RecordScanner``).
+"""
 import json
 from dataclasses import dataclass, field
 
